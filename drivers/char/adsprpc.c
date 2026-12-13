@@ -5326,6 +5326,10 @@ static int fastrpc_probe(struct platform_device *pdev)
 	if (of_device_is_compatible(dev->of_node,
 					"qcom,msm-adsprpc-mem-region")) {
 		me->dev = dev;
+		err = dma_coerce_mask_and_coherent(dev, DMA_BIT_MASK(64));
+		if (err)
+			pr_warn("adsprpc: %s: failed to set 64-bit dma mask: %d\n",
+				__func__, err);
 		range.addr = 0;
 		ion_node = of_find_compatible_node(NULL, NULL, "qcom,msm-ion");
 		if (ion_node) {
